@@ -1,0 +1,22 @@
+{
+  "name": "pathpilot-ai",
+  "version": "1.0.0",
+  "description": "PathPilot AI - transparent, rules-based career development MVP for students.",
+  "type": "module",
+  "scripts": {
+    "start": "node dev-server.mjs",
+    "dev": "node dev-server.mjs",
+    "netlify:dev": "netlify dev",
+    "test": "node test-suite.mjs && node test-dom-rendering.mjs && node test-api.mjs",
+    "test:live": "node test-gemini-live.mjs"
+  },
+  "keywords": [
+    "career",
+    "education",
+    "hackathon",
+    "unsaidtalks",
+    "roadmap"
+  ],
+  "author": "PathPilot AI Team",
+  "license": "MIT"
+}

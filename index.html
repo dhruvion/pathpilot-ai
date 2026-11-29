@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathPilot AI - Your career. Your direction. Your next move.</title>
+  <meta name="description" content="A student career-development companion with transparent career matching, skill-gap previews and progressive learning roadmaps. Built for UnsaidTalks Build Your Career AI Hackathon 2026.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand" id="brand-logo" role="button" tabindex="0">
+        <div class="brand-icon">🧭</div>
+        <div class="brand-text">
+          <span class="brand-title">PATHPILOT AI</span>
+          <span class="brand-subtitle">Your Career Architect</span>
+        </div>
+      </div>
+
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-item active" data-view="landing" href="#landing">Home</a></li>
+          <li><a class="nav-item" data-view="dashboard" href="#dashboard" id="nav-dashboard" style="display:none;">Dashboard</a></li>
+          <li><a class="nav-item" data-view="explorer" href="#explorer" id="nav-explorer" style="display:none;">Career Explorer</a></li>
+          <li><a class="nav-item" data-view="skills" href="#skills" id="nav-skills" style="display:none;">Skill Assessment</a></li>
+          <li><a class="nav-item" data-view="roadmap" href="#roadmap" id="nav-roadmap" style="display:none;">Career Roadmap</a></li>
+          <li><a class="nav-item" data-view="prep" href="#prep" id="nav-prep" style="display:none;">Career Prep</a></li>
+          <li><a class="nav-item" data-view="passport" href="#passport" id="nav-passport" style="display:none;">Passport</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="status-pill" id="api-status-badge">
+          <span class="status-dot"></span>
+          <span id="api-status-text">Roadmap Preview</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-reset-plan" style="display:none;" title="Start a fresh assessment">
+          New Plan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Transparent rule-based preview status banner -->
+  <div class="container" id="preview-mode-banner" style="margin-top: 16px;">
+    <div class="alert-banner" style="background: rgba(19, 29, 49, 0.85); border: 1px solid rgba(59, 130, 246, 0.35); color: #cbd5e1; padding: 12px 18px;">
+      <div class="alert-content">
+        <span style="font-size: 1.2rem;">ℹ️</span>
+        <div>
+          <strong style="color: #93c5fd; font-size: 0.92rem;">Personalized Roadmap Preview — Rule-based, not AI-generated.</strong>
+          <span style="font-size: 0.83rem; color: #94a3b8; display: block; margin-top: 2px;">Live AI integration is pending approval of a suitable provider. Displaying a transparent, deterministic preview calibrated to your profile inputs.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================
+         VIEW A: LANDING PAGE
+    ======================================================== -->
+    <section class="view-section active" id="view-landing">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-badge">
+            🏆 UnsaidTalks Build Your Career AI Hackathon 2026
+          </div>
+          <h1 class="hero-title">
+            Your career. Your direction. <br>
+            <span class="gradient-text">Your next move.</span>
+          </h1>
+          <p class="hero-subtitle">
+            A guided career-development companion for students. Compare technology career paths, review skill gaps against curated role requirements, and preview a week-by-week learning plan calibrated to your background.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn btn-emerald" id="btn-landing-start">
+              <span>Start My Journey</span>
+              <span>→</span>
+            </button>
+            <button class="btn btn-secondary" id="btn-landing-learn">
+              How It Works
+            </button>
+          </div>
+
+          <!-- Quick Metrics Ticker -->
+          <div class="metrics-ticker">
+            <div class="metric-card">
+              <div class="metric-value">3 Paths</div>
+              <div class="metric-label">Curated Technology Roles</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Objective</div>
+              <div class="metric-label">Verified Skill Assessment</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Weekly</div>
+              <div class="metric-label">Milestone-based Career Roadmap</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Passport</div>
+              <div class="metric-label">Verifiable Student Credentials</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="section-heading" id="how-it-works-section">
+          <div class="section-tag">Methodology</div>
+          <h2 class="section-title">Bridging College To High-Impact Tech Roles</h2>
+          <p class="section-desc">Traditional career guidance is often generic. PathPilot helps students compare technology career paths, understand skill gaps and preview an actionable learning plan tailored to their goals and available time.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">🎯</div>
+            <h3 class="step-title">Career Discovery</h3>
+            <p class="step-text">Input your academic background, passions, and technical experience to discover 3 high-growth roles matching your aptitude.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">📊</div>
+            <h3 class="step-title">Skill Assessment</h3>
+            <p class="step-text">Catalog your existing proficiencies and distinguish between self-reported comfort and objectively tested knowledge.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">🔍</div>
+            <h3 class="step-title">Skill Gap Analysis</h3>
+            <p class="step-text">Compare your current skills with the curated requirements for a chosen role and identify priority learning gaps.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <div class="step-icon">🚀</div>
+            <h3 class="step-title">Career Roadmap & Passport</h3>
+            <p class="step-text">Follow a week-by-week curriculum with hands-on projects, tracking your progress directly into your Career Readiness Passport.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW B: ONBOARDING WIZARD
+    ======================================================== -->
+    <section class="view-section" id="view-onboarding">
+      <div class="container">
+        <div class="onboarding-card">
+          <div class="onboarding-header">
+            <h2 class="onboarding-title">Build Your Personalized Career Plan</h2>
+            <p class="onboarding-desc">Provide your current background and technical foundation. PathPilot’s transparent career-matching engine will compare your profile with structured role requirements.</p>
+
+            <!-- Judge / Evaluator Demo Profile Presets -->
+            <div class="demo-profiles-bar" style="background: rgba(30, 41, 59, 0.6); border: 1px dashed var(--blue-500); border-radius: 10px; padding: 10px 16px; margin-top: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 0.78rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.04em;">
+                  ⚡ Quick Demo Evaluator Presets:
+                </span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-onboarding-profile-a" style="font-size: 0.78rem; padding: 4px 10px;">
+                    🤖 Load Profile A (AI &amp; Math • 10h/wk)
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-onboarding-profile-b" style="font-size: 0.78rem; padding: 4px 10px;">
+                    🌐 Load Profile B (Web &amp; UI • 6h/wk)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="onboarding-form">
+            <!-- 1. Education & Field -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="inp-education">Education Level *</label>
+                <select class="form-control" id="inp-education" required>
+                  <option value="">Select current level</option>
+                  <option value="B.Tech / B.E. (1st-2nd Year)">B.Tech / B.E. (1st-2nd Year)</option>
+                  <option value="B.Tech / B.E. (3rd-4th Year)" selected>B.Tech / B.E. (3rd-4th Year)</option>
+                  <option value="BCA / MCA">BCA / MCA</option>
+                  <option value="M.Tech / M.S.">M.Tech / M.S.</option>
+                  <option value="B.Sc / M.Sc Computer Science">B.Sc / M.Sc Computer Science</option>
+                  <option value="Diploma / Polytechnic">Diploma / Polytechnic</option>
+                  <option value="Self-Taught / Bootcamp Student">Self-Taught / Bootcamp Student</option>
+                  <option value="Recent Graduate">Recent Graduate</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inp-field">Field of Study / Major *</label>
+                <input type="text" class="form-control" id="inp-field" placeholder="e.g. Computer Science & Engineering" value="Computer Science & Engineering" required>
+              </div>
+            </div>
+
+            <!-- 2. Technical Passions / Interests -->
+            <div class="form-group">
+              <label class="form-label">Areas of Technical Interest *</label>
+              <div class="tag-selector" id="interest-tags">
+                <div class="tag-pill" data-value="Distributed Systems">Distributed Systems</div>
+                <div class="tag-pill" data-value="Artificial Intelligence">Artificial Intelligence</div>
+                <div class="tag-pill" data-value="Data Science & Analytics">Data Science &amp; Analytics</div>
+                <div class="tag-pill" data-value="Web Development">Web Development</div>
+                <div class="tag-pill" data-value="Cybersecurity">Cybersecurity</div>
+                <div class="tag-pill" data-value="Cloud Computing">Cloud Computing</div>
+                <div class="tag-pill" data-value="Full-Stack Systems">Full-Stack Systems</div>
+                <div class="tag-pill" data-value="System Architecture & APIs">System Architecture &amp; APIs</div>
+              </div>
+              <div class="form-hint">Click tags to select or deselect your technical interests.</div>
+            </div>
+
+            <!-- 3. Current Skills Input -->
+            <div class="form-group">
+              <label class="form-label">Existing Technical Skills *</label>
+              <div class="skill-input-bar">
+                <input type="text" class="form-control" id="inp-skill-name" placeholder="Enter skill (e.g. Python, SQL, Docker, React)...">
+                <select class="form-control" id="inp-skill-level" style="max-width: 160px;">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate" selected>Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <button type="button" class="btn btn-secondary" id="btn-add-skill">
+                  + Add
+                </button>
+              </div>
+
+              <!-- Quick suggestions -->
+              <div class="skill-suggestions">
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Quick add:</span>
+                <span class="suggestion-chip" data-skill="Python" data-level="Intermediate">+ Python</span>
+                <span class="suggestion-chip" data-skill="JavaScript" data-level="Intermediate">+ JavaScript</span>
+                <span class="suggestion-chip" data-skill="Git" data-level="Intermediate">+ Git</span>
+                <span class="suggestion-chip" data-skill="SQL" data-level="Beginner">+ SQL</span>
+                <span class="suggestion-chip" data-skill="Docker" data-level="Beginner">+ Docker</span>
+                <span class="suggestion-chip" data-skill="React" data-level="Intermediate">+ React</span>
+                <span class="suggestion-chip" data-skill="Linux" data-level="Beginner">+ Linux</span>
+              </div>
+
+              <!-- List of added skills -->
+              <div class="skill-list-container" id="onboarding-skill-list" style="margin-top: 14px;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- 4. Desired Career & Timeline -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="inp-target-career">Desired Career Track (Optional — separate from interests)</label>
+                <select class="form-control" id="inp-target-career">
+                  <option value="not_sure" selected>Not Sure — Propose optimal career paths based on my profile</option>
+                  <option value="career-ai-ml">AI/ML Engineer</option>
+                  <option value="career-data-science">Data Scientist</option>
+                  <option value="career-fullstack">Full Stack Developer</option>
+                  <option value="career-frontend">Frontend Developer</option>
+                  <option value="career-backend">Backend Developer</option>
+                  <option value="career-cybersecurity">Cybersecurity Analyst</option>
+                  <option value="career-cloud-devops">Cloud &amp; DevOps Engineer</option>
+                </select>
+                <div class="form-hint">Your interests help rank career recommendations; they do not select a career by themselves. Choose a role here, or leave “Not Sure” and select a recommended career on the dashboard.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inp-weekly-hours">Available Hours / Week *</label>
+                <select class="form-control" id="inp-weekly-hours" required>
+                  <option value="5">5 hours/week (Light)</option>
+                  <option value="10" selected>10 hours/week (Standard Semester)</option>
+                  <option value="15">15 hours/week (Focused)</option>
+                  <option value="20">20+ hours/week (Intensive Bootcamp)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inp-timeline">Target Timeline *</label>
+              <select class="form-control" id="inp-timeline" required>
+                <option value="1 Month Sprint">1 Month Sprint (Immediate Internship Prep)</option>
+                <option value="3 Months Semester" selected>3 Months (Semester Milestone)</option>
+                <option value="6 Months Placement Season">6 Months (Campus Placement Season)</option>
+                <option value="12 Months Long-Term Mastery">12 Months (Comprehensive Tech Mastery)</option>
+              </select>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 30px;">
+              <button type="button" class="btn btn-outline" id="btn-cancel-onboarding">Cancel</button>
+              <button type="submit" class="btn btn-emerald" id="btn-submit-onboarding">
+                <span>Generate Career Plan Preview</span>
+                <span>📋</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW C: MAIN DASHBOARD
+    ======================================================== -->
+    <section class="view-section" id="view-dashboard">
+      <div class="container">
+        <div class="dashboard-header">
+          <div>
+            <div style="display: inline-block; font-size: 0.76rem; font-weight: 700; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;">
+              Personalized Roadmap Preview — Rule-based, not AI-generated
+            </div>
+            <h1 class="greeting-title" id="dash-greeting">Welcome back, Scholar</h1>
+            <p class="greeting-subtitle" id="dash-sub">Target Goal: <strong id="dash-target-role" style="color: var(--emerald-400);">Target Role</strong></p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <label for="dash-career-select" style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Career Track:</label>
+              <select id="dash-career-select" class="form-control" title="Choose your target career. Interests and career choices are separate." aria-label="Choose your target career" style="max-width: 310px; min-width: 245px; font-weight: 600; padding: 6px 12px; font-size: 0.88rem;">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-switch-career">
+              Explore Paths 🧭
+            </button>
+            <button class="btn btn-primary btn-sm" id="btn-view-passport">
+              View Passport 📜
+            </button>
+          </div>
+        </div>
+
+        <!-- Judge / Evaluator Demo Profile Presets Bar -->
+        <div class="demo-profiles-bar" style="background: rgba(30, 41, 59, 0.6); border: 1px dashed var(--blue-500); border-radius: 10px; padding: 10px 16px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 0.78rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.04em;">
+                ⚡ Fast Demo Evaluator Presets:
+              </span>
+              <span id="demo-profile-indicator" class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-400); border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;">
+                Active Profile
+              </span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-dash-profile-a" style="font-size: 0.78rem; padding: 4px 10px;">
+                🤖 Load Profile A (AI &amp; Math • 10h/wk)
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-dash-profile-b" style="font-size: 0.78rem; padding: 4px 10px;">
+                🌐 Load Profile B (Web &amp; UI • 6h/wk)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visible career choices for students who selected Not Sure -->
+        <section id="dash-recommendation-panel" class="dash-recommendation-panel" hidden aria-live="polite">
+          <div class="dash-recommendation-heading" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span class="section-tag">Your next decision</span>
+              <h2>Choose a career direction</h2>
+              <p>Your interests and skills help rank these options. Select a role to activate its own skill-gap analysis and roadmap.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-dash-ai-recommend">
+              ✨ Consult Gemini AI
+            </button>
+          </div>
+          <div id="dash-recommendation-list" class="dash-recommendation-grid"></div>
+        </section>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Career Readiness</span>
+              <div class="kpi-icon">🎯</div>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-readiness-score">62%</span>
+              <span class="kpi-badge level-intermediate" id="kpi-readiness-tier">Foundational Ready</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kpi-readiness-bar" style="width: 62%;"></div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Roadmap Progression</span>
+              <div class="kpi-icon">📈</div>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-roadmap-pct">0%</span>
+              <span class="kpi-badge level-beginner" id="kpi-roadmap-count">0 / 8 Weeks</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kpi-roadmap-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Skills Evaluated</span>
+              <div class="kpi-icon">💡</div>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-skills-count">6</span>
+              <span class="kpi-badge status-verified" id="kpi-verified-count">2 Verified</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kpi-verified-bar" style="width: 33%;"></div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Target Role Match</span>
+              <div class="kpi-icon">⭐</div>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-role-match">88%</span>
+              <span class="kpi-badge level-advanced">High Affinity</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kpi-role-bar" style="width: 88%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Next Action Banner -->
+        <div class="next-action-card" id="dash-next-action-card">
+          <div class="next-action-content">
+            <div class="next-action-tag" id="dash-action-type">Hands-on Exercise • 45 Mins</div>
+            <h3 class="next-action-title" id="dash-action-title">Deploy your first containerized microservice</h3>
+            <p class="next-action-desc" id="dash-action-desc">Solidify your foundational containerization skills before moving on to Kubernetes orchestration.</p>
+          </div>
+          <button class="btn btn-emerald" id="btn-do-next-action">
+            Start Milestone →
+          </button>
+        </div>
+
+        <!-- AI Career Sprint — Your Next 7 Days -->
+        <section class="sprint-section" id="dash-career-sprint-section" aria-labelledby="sprint-section-heading">
+          <div class="sprint-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                <span class="section-tag" style="margin: 0;">AI Career Sprint — Your Next 7 Days</span>
+                <span id="sprint-ai-badge" class="badge" style="display: none;">Rule-based Sprint Preview</span>
+              </div>
+              <h3 id="sprint-section-heading" style="font-size: 1.25rem; color: var(--text-main); margin: 0 0 4px 0;">
+                Your AI Career Sprint
+              </h3>
+              <p id="sprint-subtitle" style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">
+                Turn your active roadmap, skill gaps, and projects into a realistic 7-day execution plan.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn btn-emerald btn-sm" id="btn-generate-sprint">
+                ✨ Generate My 7-Day Sprint
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-sprint" style="display: none;">
+                🔄 Refresh Sprint
+              </button>
+            </div>
+          </div>
+
+          <div id="sprint-error-banner" style="display: none; background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.84rem; margin-bottom: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="sprint-error-text">Unable to generate sprint.</span>
+            <button type="button" class="btn btn-outline btn-xs" id="btn-retry-sprint">Retry</button>
+          </div>
+
+          <div id="sprint-loading-banner" style="display: none; padding: 18px; text-align: center; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: var(--radius-sm); margin-bottom: 14px;">
+            <span style="font-size: 0.9rem; color: #93c5fd; font-weight: 600;">⏳ Synthesizing your personalized 7-day Career Sprint...</span>
+          </div>
+
+          <div id="sprint-empty-state" style="padding: 24px 18px; text-align: center; background: rgba(15, 23, 42, 0.45); border: 1px dashed var(--border-subtle); border-radius: var(--radius-sm);">
+            <div style="font-size: 0.92rem; color: var(--text-main); font-weight: 600; margin-bottom: 6px;">No active 7-day sprint for this career track yet</div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); max-width: 560px; margin: 0 auto;">
+              Select an active career track and click <strong>Generate My 7-Day Sprint</strong> to build a weekly action plan tailored to your study hours, skill gaps, and Project Studio deliverables.
+            </p>
+          </div>
+
+          <div id="sprint-active-body" style="display: none;">
+            <div class="sprint-summary-grid">
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">Active Career</span>
+                <span class="sprint-stat-val" id="sprint-stat-career">—</span>
+              </div>
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">7-Day Window</span>
+                <span class="sprint-stat-val" id="sprint-stat-dates">—</span>
+              </div>
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">Weekly Hours</span>
+                <span class="sprint-stat-val" id="sprint-stat-hours">—</span>
+              </div>
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">Completion</span>
+                <span class="sprint-stat-val" id="sprint-stat-pct" style="color: var(--emerald-400);">0%</span>
+              </div>
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">Completed / Remaining</span>
+                <span class="sprint-stat-val" id="sprint-stat-counts">0 / 0</span>
+              </div>
+              <div class="sprint-stat-box">
+                <span class="sprint-stat-label">Study Time (Total / Left)</span>
+                <span class="sprint-stat-val" id="sprint-stat-time">0m / 0m</span>
+              </div>
+            </div>
+
+            <div class="progress-track" style="margin: 12px 0;">
+              <div class="progress-fill" id="sprint-progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <div id="sprint-next-action-bar" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.84rem; color: var(--text-body); margin-bottom: 14px;">
+              <strong style="color: var(--emerald-400);">Next Recommended Action:</strong> <span id="sprint-next-action-text">—</span>
+            </div>
+
+            <div id="sprint-complete-banner" style="display: none; background: rgba(16, 185, 129, 0.16); border: 1px solid var(--emerald-500); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 14px; color: var(--emerald-400); font-weight: 600; font-size: 0.9rem;">
+              🎉 Sprint Complete! You finished all planned tasks for this 7-day cycle. Save your reflection below or click Refresh Sprint when ready for the next week.
+            </div>
+
+            <div class="sprint-days-grid" id="sprint-days-grid">
+              <!-- 7-day cards dynamically rendered -->
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+              <label for="inp-sprint-reflection" style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">
+                Weekly Reflection &amp; Achievement Summary (Student-tracked)
+              </label>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start;">
+                <textarea id="inp-sprint-reflection" class="form-control" rows="2" maxlength="500" placeholder="What clicked this week? Any blockers to carry into your next sprint?" style="flex: 1; min-width: 220px;"></textarea>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-save-sprint-reflection">Save Reflection</button>
+              </div>
+              <div id="sprint-achievement-summary" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 6px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Student Profile & Learning Parameters Card -->
+        <div class="active-goal-card" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--emerald-400); letter-spacing: 0.05em; margin-bottom: 4px;">Student Profile &amp; Plan Parameters</div>
+              <h3 style="font-size: 1.15rem; color: var(--text-main); margin: 0;">Academic &amp; Learning Profile</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-edit-profile" style="padding: 5px 12px; font-size: 0.82rem;">
+              Edit Profile ✏️
+            </button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px;">Education Level</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);" id="dash-prof-education">B.Tech / B.E. (3rd-4th Year)</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px;">Field of Study / Major</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);" id="dash-prof-field">Computer Science &amp; Engineering</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px;">Technical Interests</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);" id="dash-prof-interests">AI, Systems</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px;">Weekly Commitment</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--emerald-400);" id="dash-prof-hours">10 Hours / Week</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px;">Target Timeline</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--blue-400);" id="dash-prof-timeline">3 Months Semester</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Column Layout -->
+        <div class="dashboard-layout">
+          <!-- Left Column: Active Goal & Strengths -->
+          <div>
+            <div class="active-goal-card">
+              <div class="active-goal-top">
+                <div>
+                  <h3 class="goal-role-title" id="dash-goal-title">Role Title</h3>
+                  <p class="goal-tagline" id="dash-goal-tagline">Role Tagline</p>
+                </div>
+                <div class="match-badge" id="dash-goal-match">88% Match</div>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--text-body); margin-bottom: 20px;" id="dash-goal-desc">Role description</p>
+
+              <div class="why-match-box">
+                <div class="why-match-title">Why This Matches Your Profile</div>
+                <div class="why-match-text" id="dash-goal-why">AI rationale</div>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary btn-sm" id="btn-dash-to-roadmap">Open Full Roadmap 📅</button>
+                <button class="btn btn-secondary btn-sm" id="btn-dash-to-gaps">Review Skill Gaps 🔍</button>
+              </div>
+            </div>
+
+            <!-- Strengths Summary Card -->
+            <div class="skill-panel-card">
+              <div class="panel-header">
+                <h4 class="panel-title">Your Current Strengths</h4>
+                <span class="status-pill" style="color: var(--emerald-400);">Verified Baseline</span>
+              </div>
+              <div id="dash-strengths-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Priority Gaps & Projects -->
+          <div>
+            <div class="skill-panel-card" style="margin-bottom: 24px;">
+              <div class="panel-header">
+                <h4 class="panel-title">Critical Skill Gaps</h4>
+                <span class="status-pill" style="color: #f87171;">Needs Acquisition</span>
+              </div>
+              <div id="dash-gaps-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="skill-panel-card">
+              <div class="panel-header">
+                <h4 class="panel-title">Recommended Projects</h4>
+                <span class="status-pill">Portfolio Impact</span>
+              </div>
+              <div id="dash-projects-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW D: CAREER EXPLORER
+    ======================================================== -->
+    <section class="view-section" id="view-explorer">
+      <div class="container">
+        <div class="section-heading" style="margin-top: 30px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
+            <div>
+              <div id="explorer-ai-mode-pill" style="display: inline-block; font-size: 0.76rem; font-weight: 700; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;">
+                Rule-based Preview Matching
+              </div>
+              <h2 class="section-title">Top 3 Recommended Career Paths</h2>
+              <p class="section-desc" id="explorer-desc-text"><strong>Personalized Roadmap Preview — Rule-based, not AI-generated.</strong> Deterministically calculated from your educational background, interests, and skill strengths. Select any role to calibrate your roadmap.</p>
+            </div>
+            <div>
+              <button class="btn btn-secondary btn-sm" id="btn-ai-recommend-careers">
+                ✨ Consult Gemini AI for Recommendations
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="career-cards-grid" id="career-cards-container">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Career Path Simulator (Side-by-Side Comparison) -->
+        <div class="career-simulator-section" id="career-simulator-container" style="margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border-subtle);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+            <div>
+              <div style="display: inline-block; font-size: 0.74rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: var(--emerald-400); padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;">
+                Interactive Decision Tool
+              </div>
+              <h3 style="font-size: 1.35rem; color: var(--text-main); margin: 0 0 6px 0;">Career Path Simulator</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; max-width: 680px;">
+                Compare up to 3 careers side by side on matching strengths, missing competencies, starter projects, weekly study commitments, and strategic fit.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+              <button class="btn btn-emerald btn-sm" id="btn-simulate-careers" disabled>
+                ✨ Compare with Gemini AI
+              </button>
+              <button class="btn btn-outline btn-sm" id="btn-clear-simulation">
+                Clear Comparison
+              </button>
+            </div>
+          </div>
+
+          <!-- Track Selection Pills (Select up to 3) -->
+          <div class="simulator-selector-bar" style="background: rgba(15, 23, 42, 0.6); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">
+                Select 2 or 3 tracks to compare (<span id="simulator-selected-count" style="color: var(--emerald-400); font-weight: 700;">0</span>/3 selected):
+              </span>
+              <span style="font-size: 0.76rem; color: var(--text-dim);">
+                Click pills below to toggle
+              </span>
+            </div>
+            <div class="tag-selector" id="simulator-career-pills">
+              <!-- Render 7 canonical tracks as selectable pills -->
+            </div>
+          </div>
+
+          <!-- Comparison Result Output -->
+          <div id="simulator-results-area" style="display: none;">
+            <!-- AI Verdict Card -->
+            <div class="simulator-verdict-card" id="simulator-verdict-card" style="display: none; background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.8)); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 12px; padding: 18px 22px; margin-bottom: 24px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="font-weight: 700; color: #93c5fd; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                  🤖 Strategic AI Comparison &amp; Verdict
+                </div>
+                <span id="simulator-ai-badge" class="badge" style="background: rgba(59,130,246,0.2); color:#60a5fa; border: 1px solid rgba(59,130,246,0.4); font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;">Gemini Live</span>
+              </div>
+              <p id="simulator-verdict-text" style="color: var(--text-main); font-size: 0.95rem; line-height: 1.55; margin: 0;"></p>
+            </div>
+
+            <!-- Comparison Grid -->
+            <div class="simulator-grid" id="simulator-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+              <!-- 2 or 3 comparison cards dynamically rendered -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW E: SKILL ASSESSMENT & GAP ANALYSIS
+    ======================================================== -->
+    <section class="view-section" id="view-skills">
+      <div class="container">
+        <div class="section-heading" style="margin-top: 30px;">
+          <div class="section-tag">Competency Matrix</div>
+          <h2 class="section-title">Skill Assessment & Gap Analysis</h2>
+          <p class="section-desc">Distinguish self-reported capabilities from objectively verified knowledge, and benchmark missing requirements for your chosen goal.</p>
+        </div>
+
+        <div class="skill-grid-2col">
+          <!-- Left: Current Skills & Verification -->
+          <div class="skill-panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">Your Skills Portfolio</h3>
+              <span class="status-pill" id="skills-total-badge">6 Skills</span>
+            </div>
+
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px;">
+              Take quick diagnostic challenges to verify self-reported skills and elevate your readiness rating.
+            </p>
+
+            <div id="assessment-skills-list">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Add new skill inline -->
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle);">
+              <label class="form-label">Add Another Skill</label>
+              <div class="skill-input-bar">
+                <input type="text" class="form-control" id="inp-add-skill-inline" placeholder="Skill name...">
+                <select class="form-control" id="inp-add-level-inline" style="max-width: 140px;">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate" selected>Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-add-skill-inline">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Skill Gaps Analysis -->
+          <div class="skill-panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">Target Role Skill Gaps</h3>
+              <span class="status-pill" id="gap-role-target">Target: Engineer</span>
+            </div>
+
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px;">
+              Categorized gaps based on industry hiring expectations for your active target career.
+            </p>
+
+            <div id="assessment-gaps-container">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW F: AI ROADMAP
+    ======================================================== -->
+    <section class="view-section" id="view-roadmap">
+      <div class="container">
+        <div class="dashboard-header" style="margin-top: 30px;">
+          <div>
+            <div id="roadmap-ai-mode-pill" style="display: inline-block; font-size: 0.76rem; font-weight: 700; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;">
+              Personalized Roadmap Preview — Rule-based, not AI-generated
+            </div>
+            <div class="section-tag" style="margin-top: 4px;">Milestone Learning Plan</div>
+            <h1 class="greeting-title">Your Personalized Roadmap</h1>
+            <p class="greeting-subtitle" id="roadmap-meta">Personalized Learning Milestones</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" id="btn-ai-regenerate-roadmap">
+              ✨ Adapt Roadmap with Gemini AI
+            </button>
+            <div class="status-pill" id="roadmap-progress-badge">
+              <span class="status-dot"></span>
+              <span id="roadmap-progress-text">0% Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-timeline" id="roadmap-milestones-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW: CAREER PREP & OPPORTUNITY READINESS
+    ======================================================== -->
+    <section class="view-section" id="view-prep">
+      <div class="container">
+        <div class="dashboard-header" style="margin-top: 30px;">
+          <div>
+            <div style="display: inline-block; font-size: 0.76rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;">
+              Career Prep &amp; Opportunity Readiness
+            </div>
+            <div class="section-tag" style="margin-top: 4px;">Hands-on Execution</div>
+            <h1 class="greeting-title">Portfolio Studio &amp; Interview Prep</h1>
+            <p class="greeting-subtitle" id="prep-active-career-subtitle">Target Career: Full Stack Developer</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="status-pill" id="prep-status-badge">
+              <span class="status-dot"></span>
+              <span id="prep-status-text">Active Preparation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Career Prep Sub-tabs -->
+        <div class="prep-nav-tabs" role="tablist">
+          <button class="prep-tab-btn active" data-prep-tab="projects" role="tab">🛠️ Project Studio</button>
+          <button class="prep-tab-btn" data-prep-tab="interview" role="tab">💬 Interview Practice</button>
+          <button class="prep-tab-btn" data-prep-tab="resume" role="tab">📄 Resume &amp; Portfolio</button>
+          <button class="prep-tab-btn" data-prep-tab="opportunity" role="tab">🚀 Opportunity Readiness</button>
+          <button class="prep-tab-btn" data-prep-tab="resources" role="tab">📚 Official Resources</button>
+        </div>
+
+        <!-- TAB 1: PROJECT STUDIO -->
+        <div class="prep-tab-content active" id="prep-tab-projects">
+          <div class="prep-filter-bar">
+            <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">Filter by Level:</span>
+            <div class="prep-filter-chips" id="project-filter-chips">
+              <button class="filter-chip active" data-filter="all">All Projects</button>
+              <button class="filter-chip" data-filter="Beginner">Beginner</button>
+              <button class="filter-chip" data-filter="Intermediate">Intermediate</button>
+              <button class="filter-chip" data-filter="Advanced">Advanced</button>
+            </div>
+          </div>
+          <div class="prep-projects-grid" id="prep-projects-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 2: INTERVIEW PRACTICE -->
+        <div class="prep-tab-content" id="prep-tab-interview">
+          <div class="interview-layout">
+            <div class="interview-sidebar">
+              <div class="panel-header">
+                <h3 class="panel-title" style="font-size: 1rem;">Question Navigator</h3>
+                <button class="btn btn-secondary btn-sm" id="btn-interview-random">🎲 Random</button>
+              </div>
+              <div class="interview-progress-meter">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
+                  <span>Self-Assessed Score >= 3</span>
+                  <span id="interview-progress-pct">0%</span>
+                </div>
+                <div class="progress-bar-container" style="height: 6px;">
+                  <div class="progress-bar-fill" id="interview-progress-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div class="interview-question-list" id="interview-question-list">
+                <!-- Question buttons dynamically populated -->
+              </div>
+            </div>
+
+            <div class="interview-main" id="interview-active-question-panel">
+              <!-- Active question, answer box, AI assist, and self-scoring populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: RESUME & PORTFOLIO BUILDER -->
+        <div class="prep-tab-content" id="prep-tab-resume">
+          <div class="resume-builder-grid">
+            <div class="resume-guidance-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Target Role Summary Guidance</h3>
+                <span class="status-pill status-verified">ATS Calibrated</span>
+              </div>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                Use this tailored summary as a foundation for your LinkedIn header and resume objective.
+              </p>
+              <div class="summary-preview-box" id="resume-summary-preview">
+                <!-- Summary template -->
+              </div>
+              <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                <button class="btn btn-secondary btn-sm" id="btn-copy-summary">📋 Copy Summary</button>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">STAR Method Impact Bullet Templates</h4>
+                <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">Replace bracketed metrics with your real project accomplishments:</p>
+                <div class="star-bullets-list" id="resume-star-list">
+                  <!-- Star bullets populated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <div class="resume-checklist-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Resume &amp; GitHub Readiness Checklist</h3>
+                <span class="status-pill" id="resume-checklist-count">0 / 6 Completed</span>
+              </div>
+              <div class="checklist-container" id="resume-checklist-items">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: OPPORTUNITY READINESS -->
+        <div class="prep-tab-content" id="prep-tab-opportunity">
+          <div class="opportunity-container">
+            <div class="opportunity-header-card">
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Career Preparation Roadmap &amp; Readiness</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 650px;">
+                  Comprehensive tracking across all 9 hiring pillars. Complete these milestones to ensure you are thoroughly prepared for recruitment cycles, internship drives, and technical rounds.
+                </p>
+              </div>
+              <div class="opportunity-score-badge">
+                <div class="score-circle-number" id="opportunity-overall-pct">0%</div>
+                <div class="score-circle-label">Readiness</div>
+              </div>
+            </div>
+
+            <div class="opportunity-pillars-grid" id="opportunity-pillars-container">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: OFFICIAL LEARNING RESOURCES -->
+        <div class="prep-tab-content" id="prep-tab-resources">
+          <div class="resources-header">
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Curated Official &amp; Reputable Sources</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              All links point to official documentation, verified standards bodies, or industry-recognized learning repositories.
+            </p>
+          </div>
+          <div class="resources-grid" id="resources-grid-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         VIEW G: CAREER PASSPORT
+    ======================================================== -->
+    <section class="view-section" id="view-passport">
+      <div class="container">
+        <div class="passport-container">
+          <div class="passport-card" id="passport-document">
+            <div class="passport-watermark">PASSPORT</div>
+
+            <div class="passport-header">
+              <div>
+                <div class="passport-sub">Verified Student Credential</div>
+                <h2 class="passport-hero-title">Career Readiness Passport</h2>
+              </div>
+              <div style="text-align: right;">
+                <div class="status-pill" id="passport-status-pill" style="border-color: var(--emerald-500); color: var(--emerald-400);">
+                  <span class="status-dot"></span>
+                  <span id="passport-readiness-label">Foundational Ready</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;" id="passport-date-stamp">Verified: 2026</div>
+              </div>
+            </div>
+
+            <div class="passport-details-grid">
+              <div class="passport-field">
+                <div class="field-label">Education Level</div>
+                <div class="field-value" id="passport-education">B.Tech / B.E. (3rd-4th Year)</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Student Major</div>
+                <div class="field-value" id="passport-major">Computer Science</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Technical Interests</div>
+                <div class="field-value" id="passport-interests">Distributed Systems</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Target Role</div>
+                <div class="field-value" id="passport-target-role">Career Track</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Commitment &amp; Timeline</div>
+                <div class="field-value" id="passport-commitment">10 hrs/wk • 3 Months</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Readiness Score</div>
+                <div class="field-value" id="passport-score">62 / 100</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Milestones Done</div>
+                <div class="field-value" id="passport-milestones-count">0 / 8</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Interview Readiness</div>
+                <div class="field-value" id="passport-interview-prep">0% (0 / 5 evaluated)</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Resume Readiness</div>
+                <div class="field-value" id="passport-resume-prep">0% (0 / 6 checked)</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Opportunity Readiness</div>
+                <div class="field-value" id="passport-opportunity-prep">0% (0 / 11 items)</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Project Studio Milestones</div>
+                <div class="field-value" id="passport-prep-projects">0 completed</div>
+              </div>
+              <div class="passport-field">
+                <div class="field-label">Portfolio Evidence</div>
+                <div class="field-value" id="passport-evidence-count">0 attached (Student-provided)</div>
+              </div>
+            </div>
+
+            <!-- Skills Ledger -->
+            <div style="margin-bottom: 28px;">
+              <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <span>Verified Skills & Competencies</span>
+              </h4>
+              <div class="skills-pill-group" id="passport-skills-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Completed Milestones -->
+            <div style="margin-bottom: 28px;">
+              <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 12px;">
+                Completed Roadmap Milestones
+              </h4>
+              <div id="passport-milestones-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Portfolio Projects Showcase -->
+            <div style="margin-bottom: 28px;">
+              <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 12px;">
+                Portfolio Project Deliverables
+              </h4>
+              <div class="projects-showcase-grid" id="passport-projects-grid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Portfolio Evidence (Student-provided) -->
+            <div id="passport-evidence-section" style="margin-bottom: 28px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                <h4 style="font-size: 1rem; color: var(--text-main); margin: 0;">
+                  Portfolio Evidence
+                </h4>
+                <span class="badge" style="background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 0.72rem; padding: 3px 10px; border-radius: 999px;">
+                  Student-provided portfolio evidence
+                </span>
+              </div>
+              <div id="passport-evidence-list" style="display: flex; flex-direction: column; gap: 12px;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- AI Career Sprint Summary (Student-tracked) -->
+            <div id="passport-sprint-section">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                <h4 style="font-size: 1rem; color: var(--text-main); margin: 0;">
+                  AI Career Sprint (7-Day Execution)
+                </h4>
+                <span class="badge" style="background: rgba(16, 185, 129, 0.14); color: var(--emerald-400); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.72rem; padding: 3px 10px; border-radius: 999px;">
+                  Student-tracked progress
+                </span>
+              </div>
+              <div id="passport-sprint-summary" class="passport-sprint-box">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 14px; margin-top: 24px;">
+            <button class="btn btn-emerald" id="btn-print-passport">
+              <span>Print / Save Passport PDF</span> 🖨️
+            </button>
+            <button class="btn btn-secondary" id="btn-share-passport">
+              <span>Copy Passport Link</span> 🔗
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Skill Verification Modal -->
+  <div class="modal-overlay" id="modal-skill-verification">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-verify-modal">&times;</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <span style="font-size: 1.5rem;">🎯</span>
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);" id="modal-verify-skill-title">Verify Skill: Python</h3>
+          <span class="status-pill status-verified" style="margin-top: 4px;">Objective Diagnostic</span>
+        </div>
+      </div>
+
+      <p style="font-size: 0.95rem; color: var(--text-body); margin-bottom: 20px;" id="modal-verify-question">
+        Question text goes here
+      </p>
+
+      <div id="modal-verify-options" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+        <!-- Option buttons dynamically populated -->
+      </div>
+
+      <div id="modal-verify-feedback" style="display: none; padding: 12px; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 16px;">
+        <!-- Feedback text -->
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-secondary btn-sm" id="btn-verify-skip">Cancel</button>
+        <button class="btn btn-emerald btn-sm" id="btn-verify-submit" disabled>Submit Answer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Evidence Modal -->
+  <div class="modal-overlay" id="modal-portfolio-evidence">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-evidence-modal" aria-label="Close modal">&times;</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <span style="font-size: 1.5rem;">📎</span>
+        <div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin: 0;" id="modal-evidence-title">Add Portfolio Evidence</h3>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;" id="modal-evidence-project-name">Project Name</div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px;">
+        Attach any combination of links (HTTP/HTTPS only) and a brief summary. Stored as student-provided portfolio evidence for this career track.
+      </p>
+
+      <div id="evidence-error-msg" style="display: none; background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.82rem; margin-bottom: 14px;"></div>
+
+      <form id="portfolio-evidence-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inp-evidence-github" style="font-size: 0.82rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 4px;">
+            GitHub Repository URL <span style="color: var(--text-dim); font-weight: 400;">(optional)</span>
+          </label>
+          <input type="url" id="inp-evidence-github" class="form-control" placeholder="https://github.com/username/project-repo" />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inp-evidence-demo" style="font-size: 0.82rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 4px;">
+            Live Demo URL <span style="color: var(--text-dim); font-weight: 400;">(optional)</span>
+          </label>
+          <input type="url" id="inp-evidence-demo" class="form-control" placeholder="https://your-project-demo.netlify.app" />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inp-evidence-docs" style="font-size: 0.82rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 4px;">
+            Documentation / Write-up URL <span style="color: var(--text-dim); font-weight: 400;">(optional)</span>
+          </label>
+          <input type="url" id="inp-evidence-docs" class="form-control" placeholder="https://dev.to/username/project-architecture" />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="inp-evidence-desc" style="font-size: 0.82rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 4px;">
+            Short Project Description <span style="color: var(--text-dim); font-weight: 400;">(optional)</span>
+          </label>
+          <textarea id="inp-evidence-desc" class="form-control" rows="3" maxlength="600" placeholder="Summarize what you built, key architecture choices, and measurable results..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-evidence-delete" style="display: none; border-color: rgba(248, 113, 113, 0.45); color: #f87171;">
+            Delete Evidence
+          </button>
+          <div style="display: flex; gap: 10px; margin-left: auto;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-evidence-cancel">Cancel</button>
+            <button type="submit" class="btn btn-emerald btn-sm" id="btn-evidence-save">Save Evidence</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sprint Task Details Modal -->
+  <div class="modal-overlay" id="modal-sprint-task">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-sprint-modal" aria-label="Close task details">&times;</button>
+      <div style="margin-bottom: 14px;">
+        <span id="modal-sprint-meta" class="badge" style="background: rgba(59, 130, 246, 0.15); color: #93c5fd; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px;">Day 1 • Learning</span>
+        <h3 id="modal-sprint-title" style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin: 8px 0 4px 0;">Task Title</h3>
+      </div>
+      <p id="modal-sprint-desc" style="font-size: 0.9rem; color: var(--text-body); margin-bottom: 14px; line-height: 1.5;"></p>
+      <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem; margin-bottom: 16px;">
+        <div><strong style="color: var(--emerald-400);">Learning Objective:</strong> <span id="modal-sprint-objective"></span></div>
+        <div><strong style="color: #93c5fd;">Completion Criteria:</strong> <span id="modal-sprint-criteria"></span></div>
+        <div><strong>Related Skill:</strong> <span id="modal-sprint-skill"></span></div>
+        <div id="modal-sprint-resource-row" style="display: none;"><strong>Resource:</strong> <a id="modal-sprint-resource-link" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--blue-400); text-decoration: underline;"></a></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-modal-sprint-roadmap" style="display: none;">View Related Roadmap</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-modal-sprint-project" style="display: none;">View Related Project</button>
+        <button type="button" class="btn btn-emerald btn-sm" id="btn-modal-sprint-toggle">Mark Complete</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-sprint-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Generation Loading Screen Modal -->
+  <div class="modal-overlay" id="modal-ai-loading">
+    <div class="modal-box ai-loading-screen">
+      <div class="ai-spinner"></div>
+      <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+        Synthesizing Career Blueprint Preview
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 440px; margin: 0 auto 16px;">
+        Calculating deterministic career matches, skill gaps, and milestone schedule based on your profile inputs...
+      </p>
+      <div class="ai-loading-step" id="ai-loading-status-text">
+        Analyzing academic foundation & skills...
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        <strong>PathPilot AI</strong> — Your career. Your direction. Your next move.
+      </p>
+      <p style="margin-top: 6px; font-size: 0.78rem; color: var(--text-dim);">
+        Built for <strong>UnsaidTalks Build Your Career AI Hackathon 2026</strong>. Career suggestions are guidance based on the submitted profile, not employment guarantees.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Main ES Module Application Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
