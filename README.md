@@ -261,7 +261,7 @@ npm run test:live
 ## 🔗 Project Links
 
 - **Demo Video:** *[Placeholder — add public demo video link after upload]*
-- **Live Website:** *[Placeholder — add live URL after Netlify deployment]*
+- **Live Website:** https://pathpilot-ai-2026.netlify.app/
 - **GitHub:** https://github.com/dhruvion/pathpilot-ai
 
 ### Deployment Readiness
