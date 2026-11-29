@@ -260,7 +260,7 @@ npm run test:live
 
 ## 🔗 Project Links
 
-- **Demo Video:** *[Placeholder — add public demo video link after upload]*
+- **Demo Video:** *[Watch the PATHPILOT AI Demo (4:35)](https://drive.google.com/file/d/1fCAbCsqH90-xMCWtIfeqmxlX9rsK9tRx/view?usp=sharing)*
 - **Live Website:** https://pathpilot-ai-2026.netlify.app/
 - **GitHub:** https://github.com/dhruvion/pathpilot-ai
 
