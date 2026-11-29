@@ -44,17 +44,17 @@ Engineering and computer science students today navigate an overwhelming, fragme
      4. *How to demonstrate in project?* (Recommended portfolio project deliverable with link to Project Studio)
    - One-click **AI Closing Strategy** powered by Google Gemini for each specific skill deficit.
 
-5. **Connected Student Journey & Dynamic Milestone Roadmap**
-   - Scalable weekly progressive curricula adapted to 4-, 8-, 12-, or 16-week placement cycles.
-   - **✨ Adapt Roadmap with Gemini AI** recalculates weekly effort allocation, technical focus, and deliverables to match available study hours.
-   - Seamless cross-journey integration: Roadmap milestones link directly to portfolio deliverables in Project Studio (`🛠️ Build Milestone Portfolio Project in Studio →`).
+5. **Connected Student Journey & AI Career Sprint — Your Next 7 Days**
+   - Scalable weekly progressive curricula adapted to 4-, 8-, 12-, or 16-week placement cycles (`✨ Adapt Roadmap with Gemini AI`).
+   - **AI Career Sprint (Your Next 7 Days):** Integrated directly into the Dashboard, generating 4–7 concrete tasks across 7 daily cards powered by `career_sprint_generation`, strictly bounded by the student's weekly study hours, with completion/undo tracking, task details modal, weekly reflection, and career-scoped history.
+   - Seamless cross-journey integration: Roadmap milestones and Sprint tasks link directly to deliverables in Project Studio.
 
-6. **Career Prep Studio & Opportunity Readiness**
-   - Full-lifecycle placement suite covering Project Studio, Interview Practice with STAR feedback, Resume Builder, 9-Pillar Opportunity Readiness Checklist, and Official Documentation.
+6. **Career Prep Studio, Portfolio Evidence Tracker & 9-Pillar Opportunity Readiness**
+   - Full-lifecycle placement suite covering **Project Studio** (with **Portfolio Evidence Tracker** for student-provided HTTP/HTTPS GitHub, Live Demo, and Documentation links plus descriptions), **Interview Practice** with STAR feedback, **Resume Builder**, **9-Pillar Opportunity Readiness Checklist**, and **Official Documentation**.
 
-7. **Career Readiness Passport**
-   - Structured tracking summary synthesizing student self-reported background, tracked milestone completions, self-assessed interview attempts, diagnostic quiz checks, and opportunity readiness progress.
-   - One-click **Print to PDF** for personal tracking and placement portfolio documentation.
+7. **Career Readiness Passport & PDF Export**
+   - Structured tracking summary synthesizing student background, roadmap milestone completions, self-assessed interview attempts, diagnostic quiz checks, 9-pillar opportunity readiness, **Portfolio Evidence** (`Student-provided portfolio evidence`), and **AI Career Sprint** (`Student-tracked progress`).
+   - One-click **Print / Save Passport PDF** via browser print stylesheet (`@media print`).
 
 ---
 
@@ -125,11 +125,12 @@ PathPilot AI integrates natively with Google Gemini using a resilient dual-endpo
 1. `career_recommendations` — Analyzes student profile to suggest up to 3 canonical tracks with strengths and next actions.
 2. `personalized_roadmap` — Adapts milestones to student's weekly study hours and placement timeline.
 3. `career_comparison` — Compares up to 3 canonical tracks side by side, evaluating strengths alignment, critical gaps, estimated duration, and comparative strategic verdict.
-4. `skill_gap_recommendation` — Delivers targeted learning plans to close specific skill deficits.
-5. `career_explanation` — Provides architectural mentor rationale for career alignment.
-6. `interview_feedback` — Evaluates practice answers using STAR principles against key concepts.
-7. `project_guidance` — Provides lead architect tips, pitfalls, and documentation guidelines.
-8. `resume_suggestions` — Generates quantified STAR-format resume bullet points from project achievements.
+4. `career_sprint_generation` — Synthesizes a 7-day action plan (`4–7` tasks) strictly bounded by available weekly study hours and grounded in existing curriculum weeks, Project Studio IDs, and official resources.
+5. `skill_gap_recommendation` — Delivers targeted learning plans to close specific skill deficits.
+6. `career_explanation` — Provides architectural mentor rationale for career alignment.
+7. `interview_feedback` — Evaluates practice answers using STAR principles against key concepts.
+8. `project_guidance` — Provides lead architect tips, pitfalls, and documentation guidelines.
+9. `resume_suggestions` — Generates quantified STAR-format resume bullet points from project achievements.
 
 ---
 
@@ -232,7 +233,7 @@ PathPilot strictly shields API secrets. The API key is maintained exclusively se
 
 ## 🧪 Automated Test Commands
 
-Run the full automated test suite (50 specifications):
+Run the full automated test suite (62 specifications):
 ```bash
 npm test
 ```
@@ -243,7 +244,9 @@ npm test
 - **Part 3: 4 Phase 8 Career Prep & Opportunity Readiness Tests** — Validates 7-track projects, 35 interview questions, 9-pillar checklist, and readiness metric calculations.
 - **Part 4: 6 Gemini AI Integration & Reasoning Tests** — Validates `career_recommendations`, `personalized_roadmap`, metadata truthfulness, payload guards, malformed response safety, and zero secret leakage.
 - **Part 5: 3 Phase 3 Intelligent Experience & Simulator Tests** — Validates synthetic demo profile personalization disparity, multi-track Career Path Simulator contracts, and 4-question gap card project cross-links.
-- **DOM Rendering & UI Event Integration Tests** (`test-dom-rendering.mjs`) — Simulates DOM interactions, dropdown mutations, and card clicks against a DOM shim.
+- **Part 6: 7 Portfolio Evidence Tracker Tests** — Validates adding/editing/deleting evidence, HTTP/HTTPS URL validation, dangerous scheme rejection, career/project isolation, milestone preservation, and Passport/Print inclusion.
+- **Part 7: 5 AI Career Sprint Tests** — Validates `career_sprint_generation`, 7-day date windows, weekly-hour budget caps, grounded IDs, completion/undo without skill inflation, regeneration history, and Passport/mobile rules.
+- **DOM Rendering & UI Event Integration Tests** (`test-dom-rendering.mjs`) — Simulates DOM interactions, XSS escaping, Portfolio Evidence, and Career Sprint rendering against a DOM shim.
 - **API Contract Tests** (`test-api.mjs`) — Validates serverless API contracts, payload boundaries, and legacy aliases.
 
 ### Opt-In Live Provider Test
@@ -251,22 +254,19 @@ npm test
 npm run test:live
 ```
 - If `GEMINI_API_KEY` is not set: Exits cleanly with code 0 and logs an informational notice.
-- If `GEMINI_API_KEY` is set: Executes live provider calls to Gemini 3 Flash and validates genuine AI responses.
+- If `GEMINI_API_KEY` is set: Executes live provider calls (`interview_feedback`, `career_recommendations`, `personalized_roadmap`, and `career_sprint_generation`) and validates genuine AI responses with zero key leakage.
 
 ---
 
-## 🌐 Hosted Application Status
+## 🔗 Project Links
 
+- **Demo Video:** *[Placeholder — add public demo video link after upload]*
+- **Live Website:** *[Placeholder — add live URL after Netlify deployment]*
+- **GitHub:** https://github.com/dhruvion/pathpilot-ai
+
+### Deployment Readiness
 - **Local Development Server:** Verified running at `http://localhost:3000`.
-- **Netlify Serverless Deployment:** Deployment-ready configuration included (`netlify.toml` and `netlify/functions/`).
-- **Live Deployment URL:** *[Add your public Netlify / Cloudflare Pages URL here upon team deployment]*
-
----
-
-## 🎥 Demonstration Video Section
-
-- **Video Demo Status:** Recording plan prepared below.
-- **Demo Video URL:** `[Demo Video Link: Add public Google Drive or YouTube link here]`
+- **Netlify Serverless Deployment:** Configuration included (`netlify.toml` and `netlify/functions/`).
 
 ---
 
